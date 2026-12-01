@@ -1,0 +1,318 @@
+/* ==========================================================================
+   VillageMenu.uss
+   Estilo "cartoon" para el menú principal y la pausa del proyecto.
+   Paleta: papel crema, tinta marrón, terracota, musgo y dorado.
+   ========================================================================== */
+
+.menu-root,
+.pause-root {
+    flex-grow: 1;
+}
+
+/* --- Fondo del menú ------------------------------------------------------ */
+.left-shade {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    background-color: rgba(12, 8, 5, 0.26);
+}
+
+.menu-slot {
+    position: absolute;
+    left: 7%;
+    top: 0;
+    bottom: 0;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+/* --- Paneles ------------------------------------------------------------- */
+.panel {
+    width: 460px;
+    background-color: rgb(252, 241, 215);
+    border-width: 4px;
+    border-color: rgb(58, 36, 21);
+    border-radius: 22px;
+    padding: 30px 34px 26px 34px;
+    box-shadow: 9px 9px 0 0 rgba(30, 18, 10, 0.38);
+}
+
+.menu-root .panel {
+    opacity: 0;
+    translate: -28px 0;
+    transition-property: opacity, translate;
+    transition-duration: 0.40s;
+    transition-timing-function: ease-out;
+}
+
+.menu-root.is-ready .panel {
+    opacity: 1;
+    translate: 0 0;
+}
+
+.hidden {
+    display: none;
+}
+
+/* --- Tipografía ---------------------------------------------------------- */
+.title {
+    font-size: 58px;
+    -unity-font-style: bold;
+    color: rgb(210, 104, 60);
+    letter-spacing: 2px;
+    text-shadow: 3px 3px 0 rgb(58, 36, 21);
+    margin: 0 0 2px 0;
+    white-space: normal;
+}
+
+.title-small {
+    font-size: 40px;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    font-size: 19px;
+    color: rgb(110, 78, 52);
+    letter-spacing: 1px;
+    margin: 0 0 16px 0;
+}
+
+.divider {
+    height: 4px;
+    background-color: rgb(58, 36, 21);
+    border-radius: 2px;
+    margin: 0 0 22px 0;
+}
+
+.section-label {
+    font-size: 16px;
+    -unity-font-style: bold;
+    color: rgb(140, 98, 64);
+    letter-spacing: 1px;
+    margin: 0 0 8px 0;
+}
+
+/* --- Botones ------------------------------------------------------------- */
+.btn {
+    height: 62px;
+    margin: 6px 0;
+    padding: 0 16px;
+    font-size: 24px;
+    -unity-font-style: bold;
+    color: rgb(255, 248, 234);
+    background-color: rgb(210, 104, 60);
+    border-width: 3px;
+    border-color: rgb(58, 36, 21);
+    border-radius: 14px;
+    box-shadow: 0 5px 0 0 rgb(58, 36, 21);
+    transition-property: background-color, translate, box-shadow;
+    transition-duration: 0.10s;
+}
+
+.btn:hover {
+    background-color: rgb(228, 126, 78);
+    translate: 0 -2px;
+    box-shadow: 0 7px 0 0 rgb(58, 36, 21);
+}
+
+.btn:active {
+    translate: 0 3px;
+    box-shadow: 0 2px 0 0 rgb(58, 36, 21);
+}
+
+.btn-secondary {
+    background-color: rgb(110, 155, 90);
+}
+
+.btn-secondary:hover {
+    background-color: rgb(126, 173, 104);
+}
+
+.btn-quit {
+    background-color: rgb(150, 92, 70);
+}
+
+.btn-quit:hover {
+    background-color: rgb(170, 105, 80);
+}
+
+/* --- Opciones ------------------------------------------------------------ */
+.options-panel {
+    width: 500px;
+}
+
+.options-panel .field,
+.pause-panel .field {
+    flex-direction: column;
+    align-items: stretch;
+    margin: 2px 0 18px 0;
+}
+
+.options-panel .unity-base-field__label,
+.pause-panel .unity-base-field__label {
+    color: rgb(58, 36, 21);
+    font-size: 17px;
+    -unity-font-style: bold;
+    margin-bottom: 6px;
+}
+
+.options-panel .unity-base-popup-field__input,
+.pause-panel .unity-base-popup-field__input {
+    background-color: rgb(255, 250, 238);
+    border-width: 3px;
+    border-color: rgb(58, 36, 21);
+    border-radius: 10px;
+    padding: 6px 12px;
+    color: rgb(58, 36, 21);
+    font-size: 18px;
+}
+
+.field-header {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 4px;
+}
+
+/* --- Selector de resolución (◀ 1920 x 1080 ▶) --------------------------- */
+.stepper {
+    flex-direction: row;
+    align-items: center;
+}
+
+.stepper-btn {
+    width: 52px;
+    height: 46px;
+    margin: 0;
+    padding: 0;
+    font-size: 22px;
+    -unity-font-style: bold;
+    color: rgb(255, 248, 234);
+    background-color: rgb(210, 104, 60);
+    border-width: 3px;
+    border-color: rgb(58, 36, 21);
+    border-radius: 10px;
+    box-shadow: 0 3px 0 0 rgb(58, 36, 21);
+    transition-property: background-color, translate, opacity;
+    transition-duration: 0.10s;
+}
+
+.stepper-btn:hover {
+    background-color: rgb(228, 126, 78);
+}
+
+.stepper-btn:active {
+    translate: 0 2px;
+}
+
+.stepper-btn:disabled {
+    opacity: 0.35;
+}
+
+.stepper-value {
+    flex-grow: 1;
+    height: 46px;
+    margin: 0 10px;
+    padding: 8px 0;
+    font-size: 20px;
+    -unity-font-style: bold;
+    color: rgb(58, 36, 21);
+    -unity-text-align: middle-center;
+    background-color: rgb(255, 250, 238);
+    border-width: 3px;
+    border-color: rgb(58, 36, 21);
+    border-radius: 10px;
+}
+
+.field-label {
+    font-size: 17px;
+    -unity-font-style: bold;
+    color: rgb(58, 36, 21);
+}
+
+.field-value {
+    font-size: 17px;
+    -unity-font-style: bold;
+    color: rgb(255, 248, 234);
+    background-color: rgb(58, 36, 21);
+    border-radius: 8px;
+    padding: 1px 10px;
+}
+
+.slider {
+    margin: 2px 0 0 0;
+}
+
+.slider .unity-base-slider__tracker,
+.slider .unity-base-slider__track {
+    height: 10px;
+    background-color: rgb(216, 199, 168);
+    border-radius: 6px;
+    border-width: 2px;
+    border-color: rgb(58, 36, 21);
+}
+
+.slider .unity-base-slider__dragger {
+    width: 22px;
+    height: 22px;
+    background-color: rgb(242, 193, 78);
+    border-width: 3px;
+    border-color: rgb(58, 36, 21);
+    border-radius: 11px;
+}
+
+.hint {
+    font-size: 14px;
+    color: rgb(140, 98, 64);
+    margin: 2px 0 12px 0;
+    white-space: normal;
+}
+
+/* --- Versión ------------------------------------------------------------- */
+.version {
+    font-size: 14px;
+    color: rgb(140, 98, 64);
+    letter-spacing: 1px;
+    margin-top: 18px;
+}
+
+/* --- Fundido a negro ----------------------------------------------------- */
+.fade-overlay {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgb(10, 8, 7);
+    opacity: 0;
+}
+
+/* --- Pausa --------------------------------------------------------------- */
+.pause-root {
+    background-color: rgba(18, 12, 8, 0.55);
+    justify-content: center;
+    align-items: center;
+}
+
+.pause-panel {
+    width: 470px;
+    margin: 0 20px;
+}
+
+.pause-panel .title {
+    font-size: 48px;
+    -unity-text-align: middle-center;
+}
+
+.pause-panel .divider {
+    margin-bottom: 18px;
+}
+
+.pause-note {
+    font-size: 14px;
+    color: rgb(140, 98, 64);
+    -unity-text-align: middle-center;
+    margin-top: 14px;
+}

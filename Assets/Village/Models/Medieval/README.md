@@ -1,0 +1,139 @@
+# Modelos Medievales (Toon + Outline)
+
+Modelos 3D procedurales de aldea medieval pensados para el shader **Shader Graphs/Toon**
+y su contorno **Shader Graphs/SG_Toon_Outline** ya existentes en el proyecto.
+
+Todo lo generado vive dentro de esta carpeta; no se modifica ningún asset previo.
+
+## Menús
+
+`GC > Village > Medieval`
+
+1. **Generar Modelos (Toon + Outline)** — crea/actualiza mallas, materiales y prefabs.
+2. **Montar Escena de Ejemplo** — crea `Assets/Scenes/Medieval_Village.unity`.
+3. **Aplicar Toon + Outline a la Selección** — añade el contorno a objetos seleccionados
+   (útil para prefabs externos que ya tengan material Toon).
+4. **Añadir Colliders a los Prefabs** — genera los colliders de todos los prefabs de
+   `Prefabs/` según su tipo (ver tabla).
+5. **Aplicar Colliders a Objetos Sueltos de la Escena** — repara copias de modelos que
+   no están vinculadas al prefab (por ejemplo, árboles copiados y escalados).
+
+> Los menús 1 y 2 vuelven a generar los assets de esta carpeta. No tocan nada fuera de
+> `Assets/Village/Models/Medieval/` (salvo la escena de ejemplo y el build settings).
+
+## Estructura
+
+```
+Assets/Village/Models/Medieval/
+├─ Meshes/      mallas (una por pieza, cacheadas por tamaño)
+├─ Materials/   M_Medieval_Outline, M_Medieval_Window, M_Medieval_StainedGlass, hojas…
+├─ Prefabs/     todos los modelos listos para arrastrar a la escena
+└─ README.md
+```
+
+## Prefabs incluidos
+
+| Modelo | Prefabs |
+|---|---|
+| Casas medievales | `House_Medieval_Timber`, `_Stone`, `_Ochre`, `_Long`, `_Rose` |
+| Villas / casonas | `Villa_Medieval`, `Villa_Medieval_Ochre` |
+| Iglesia | `Church_Medieval` (nave, ábside, torre-campanario, rosetón, contrafuertes) |
+| Pozo | `Well_Medieval` |
+| Lago | `Lake_Medieval` (orilla de arena, rocas, juncos, embarcadero) |
+| Puente | `Bridge_Wooden_Medieval` |
+| Caminos | `Path_Straight_Dirt`, `Path_Straight_Cobble`, `Path_Straight_Long`, `Path_Curve_Dirt`, `Path_Curve_Cobble`, `Path_Cross`, `Path_Plaza`, `Path_End` |
+
+## Cómo funciona el contorno
+
+El shader `SG_Toon_Outline` multiplica la **posición en espacio de objeto** por
+`_Outline_Size`, así que no sirve como grosor en metros: con 1.06 el borde depende del
+tamaño de cada objeto (grueso en los grandes, invisible en los pequeños).
+
+Por eso el builder genera, para cada pieza, una **malla de contorno** (inverted hull):
+los vértices se desplazan a lo largo de su normal media un ancho constante
+(`OutlineWidth = 0.1 m`). Esa malla se asigna a un hijo `<Pieza>_Outline` con el material
+`M_Medieval_Outline.mat`, cuyo `_Outline_Size` queda en **1** (sin escalar) y usa
+`Render Face = Back`.
+
+Ventajas:
+
+- Grosor uniforme en todas las piezas, sin importar su tamaño.
+- No depende de la escala del prefab (el contorno escala con el objeto).
+- El material base sigue siendo el Toon del proyecto, con una sola submesh.
+
+Si quieres un contorno más fino/grueso, cambia `OutlineWidth` en
+`Assets/Village/Editor/MedievalModelsBuilder.cs` y vuelve a ejecutar el menú 1.
+
+## Escena de ejemplo
+
+`Assets/Scenes/Medieval_Village.unity` contiene:
+
+- Terreno, sol direccional, cámara y niebla.
+- Río, lago, puente de madera.
+- Plaza empedrada con pozo, calles de tierra y senderos.
+- 12 casas, 2 villas y la iglesia.
+- Árboles procedurales.
+
+La escena ya está añadida a **Build Settings**.
+
+## Colliders
+
+Los prefabs ya traen colliders listos para el controlador FPS:
+
+| Modelo | Collider |
+|---|---|
+| `House_Medieval_*`, `Villa_*` | 1 `BoxCollider` por volumen del edificio |
+| `Church_Medieval` | 1 `BoxCollider` por nave, ábside y torre |
+| `Bridge_Wooden_Medieval`, `Fence`, `Well_Medieval` | 1 `BoxCollider` por pieza |
+| `Path_*` (caminos, plaza, cruce) | `MeshCollider` exacto sobre la malla |
+| `Tree` | `CapsuleCollider` ajustado al tronco |
+| `Bush` | `SphereCollider` |
+| `Field`, `Lake_Medieval`, `Flowers*` | sin collider (decorativos / pisables) |
+
+Los contornos `<Pieza>_Outline` se ignoran al calcular los colliders.
+
+Reglas:
+
+- Los colliders se generan con el menú **4**. Es idempotente: borra los colliders
+  existentes de cada prefab y los vuelve a crear.
+- Si al montar la escena se copian modelos sin vínculo al prefab, usa el menú **5**
+  para dotarlos de collider. Es el caso de varios árboles de `Medieval_Village`.
+- `Tree` y `Bush` calculan la cápsula/esfera en espacio local de la raíz, así que
+  funcionan también con instancias escaladas.
+- Los edificios usan una caja aproximada (no se puede entrar en ellos) para evitar
+  cientos de colliders por casa; el puente sí usa una caja por tablón para poder
+  caminar por el arco.
+
+## Viento en los árboles (Toon + viento)
+
+`Assets/Graphic Proyect/Shader Graphs/SG_Toon_WindTree.shadergraph` es una copia
+del Shader Graph `Toon` (misma iluminación por bandas, rim y ambiente) con un
+desplazamiento de vértices para simular el viento.
+
+- La copa se mueve; el tronco permanece quieto.
+- El viento combina dos ondas lentas, una ráfaga y un `flutter` de alta frecuencia.
+- El desfase depende de la posición en el mundo, así que cada árbol se mueve
+  de forma distinta.
+
+Propiedades del material:
+
+| Propiedad | Función |
+|---|---|
+| `_WindStrength` | Amplitud del balanceo |
+| `_WindSpeed` | Velocidad del viento |
+| `_WindDirection` | Dirección en grados (0 = +X) |
+| `_WindScale` | Escala espacial de la turbulencia |
+| `_WindTurbulence` | Cantidad de vibración de las hojas |
+
+Materiales creados en `Materials/`:
+
+- `M_Medieval_LeavesGreen_Wind`
+- `M_Medieval_LeavesLight_Wind`
+- `M_Medieval_LeavesPine_Wind`
+- `M_Medieval_LeavesAutumn_Wind`
+
+Se asignan a las copas de `Tree`, `Tree 1` y `Tree_Variant`. Los valores
+por defecto son fuerza 0.30, velocidad 1.0, dirección 35° y turbulencia 0.30.
+
+Para cambiar el comportamiento global, edita el nodo **WindDisplace** del grafo;
+para un árbol concreto, ajusta las propiedades del material.

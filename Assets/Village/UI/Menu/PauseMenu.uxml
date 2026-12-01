@@ -1,0 +1,43 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
+    <Style src="VillageMenu.uss" />
+    <ui:VisualElement name="pause-root" class="pause-root">
+        <ui:VisualElement name="pause-panel" class="panel pause-panel">
+            <ui:Label text="PAUSA" class="title" />
+            <ui:VisualElement class="divider" />
+
+            <ui:Button name="resume-button" text="Continuar" class="btn" />
+            <ui:Button name="pause-options-button" text="Opciones" class="btn btn-secondary" />
+            <ui:Button name="main-menu-button" text="Menú principal" class="btn btn-secondary" />
+            <ui:Button name="pause-quit-button" text="Salir del juego" class="btn btn-quit" />
+
+            <ui:Label text="ESC para continuar" class="pause-note" />
+        </ui:VisualElement>
+
+        <ui:VisualElement name="pause-options-panel" class="panel pause-panel options-panel hidden">
+            <ui:Label text="OPCIONES" class="title title-small" />
+            <ui:VisualElement class="divider" />
+
+            <ui:Label text="PANTALLA" class="section-label" />
+            <ui:VisualElement class="field">
+                <ui:Label text="Resolución" class="field-label" />
+                <ui:VisualElement class="stepper">
+                    <ui:Button name="resolution-prev" text="&lt;" class="stepper-btn" />
+                    <ui:Label name="resolution-value" text="—" class="stepper-value" />
+                    <ui:Button name="resolution-next" text="&gt;" class="stepper-btn" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:Label text="La resolución se aplica al instante." class="hint" />
+
+            <ui:Label text="CONTROLES" class="section-label" />
+            <ui:VisualElement class="field">
+                <ui:VisualElement class="field-header">
+                    <ui:Label text="Sensibilidad del ratón" class="field-label" />
+                    <ui:Label name="sensitivity-value" text="0.090" class="field-value" />
+                </ui:VisualElement>
+                <ui:Slider name="sensitivity-slider" low-value="0.02" high-value="0.4" value="0.09" class="slider" />
+            </ui:VisualElement>
+
+            <ui:Button name="pause-options-back" text="Volver" class="btn btn-secondary" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>
