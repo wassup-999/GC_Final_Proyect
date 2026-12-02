@@ -60,6 +60,7 @@ Material:
     - _QueueControl: 0
     - _QueueOffset: 0
     - _RimPower: 3
+    - _ShadowThreshold: 0.5
     - _WindDirection: 35
     - _WindScale: 1.4
     - _WindSpeed: 1
@@ -69,6 +70,7 @@ Material:
     - _BaseColor: {r: 0.46, g: 0.66, b: 0.3, a: 1}
     - _Offset: {r: 0, g: 0, b: 0, a: 0}
     - _RimColor: {r: 0.12156863, g: 0.12156863, b: 0.11372549, a: 1}
+    - _ShadowTint: {r: 0.54999995, g: 0.63, b: 0.85, a: 1}
     - _Tiling: {r: 1, g: 1, b: 0, a: 0}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

@@ -137,3 +137,44 @@ por defecto son fuerza 0.30, velocidad 1.0, dirección 35° y turbulencia 0.30.
 
 Para cambiar el comportamiento global, edita el nodo **WindDisplace** del grafo;
 para un árbol concreto, ajusta las propiedades del material.
+
+## Sombras proyectadas (estilo toon)
+
+Los Shader Graphs `Toon` y `SG_Toon_WindTree` muestrean el shadow map de la luz
+principal dentro de la función `ToonLighting`, así que los objetos proyectan su
+silueta sobre el suelo, las casas y el resto de la aldea.
+
+Cómo funciona:
+
+- El nodo **Position (World Space)** entra en la función como `PositionWS`.
+- `ToonLighting` llama a `GetMainLight(TransformWorldToShadowCoord(PositionWS))`
+  y usa `shadowAttenuation`.
+- La atenuación se convierte en un escalón duro (`step`) con el umbral
+  `_ShadowThreshold`, para que el borde de la sombra quede limpio y no difuminado.
+- En sombra desaparece la luz directa y el ambiente se multiplica por
+  `ShadowTint`. Se conserva algo de ambiente para que la zona no quede negra.
+
+Propiedades nuevas:
+
+| Propiedad | Valor por defecto | Función |
+|---|---|---|
+| `_ShadowThreshold` | 0.5 | Punto de corte de la sombra (0 = todo sombreado, 1 = casi nada) |
+| `_ShadowTint` | (0.55, 0.63, 0.85) | Tinte de la zona en sombra |
+
+Requisitos importantes:
+
+- En **Graph Settings** del target, la opción **Keep Lighting Variants** debe
+  estar activada. Sin ella el shader no compila las variantes
+  `_MAIN_LIGHT_SHADOWS*` y el objeto no recibe sombras aunque el grafo las pida.
+- La luz direccional debe proyectar sombras y los `MeshRenderer` deben tener
+  *Cast Shadows* activado (ya viene así en los prefabs).
+- La distancia de sombras del URP Asset es 50 m; más allá los objetos dejan de
+  proyectar sombra.
+
+Notas:
+
+- `SG_Flat_Toon` ya tenía lógica de sombras en su grafo, pero le faltaba
+  *Keep Lighting Variants*; se activó para que funcione.
+- `SG_Toon_Water`, `SG_ToonNightGlow` y los grafos de contorno no reciben sombras.
+- Los contornos `<Pieza>_Outline` también proyectan sombra. Si se ve una silueta
+  demasiado gruesa, desactiva *Cast Shadows* en esos renderers.
