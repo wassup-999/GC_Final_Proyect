@@ -221,7 +221,7 @@ integrados en `Medieval_Village` bajo el objeto raíz `VFX Aldea`:
 | Grupo | Efecto | Emisores | Partículas vivas aprox. |
 |---|---|---|---|
 | `Humo` | Humo de chimenea | 12 (uno por `ChimneyCap`) | ~150 por emisor |
-| `Hojas` | Hojas de otoño cayendo | 12 (copas cercanas, radio 45 m) | ~40 por emisor |
+| `Hojas` | Hojas verdes cayendo | 12 (copas cercanas, radio 45 m) | ~40 por emisor |
 | `Luciernagas` | Luciérnagas en zonas abiertas | 5 zonas | ~50 por zona |
 
 Assets:
@@ -243,9 +243,12 @@ Assets/Village/VFX/
   chimenea. Usa blend **Alpha**, textura suave, tamaño creciente y viento leve.
   Las partículas se solapan lo suficiente para leerse como una columna continua
   y no como bolas sueltas.
-- Las hojas se emiten sobre las copas de los 12 árboles más cercanos a la plaza
-  (radio 45 m). Caen con balanceo, mezcla **Alpha** y color otoñal (ámbar a
-  marrón rojizo). La malla es un quad con la textura de hoja.
+- Las hojas se emiten en la parte alta de las copas de los 12 árboles más
+  cercanos a la plaza (radio 45 m) y caen pegadas al árbol, con un radio de
+  emisión de 2,6 m. Usan mezcla **Alpha** y un verde de hoja (del verde claro
+  al verde oscuro) tomado de `M_Medieval_LeavesGreen` / `M_Medieval_LeavesLight`,
+  para que se lean como hojas del propio árbol. La malla es un quad con la
+  textura de hoja (con nervios).
 - Las luciérnagas viven en 5 zonas despejadas (plaza, lago, iglesia y campo),
   con blend **Additive** y `sortingPriority` alto para que se dibujen por encima
   de las ventanas. Su parpadeo viene de una curva de alfa en el gradiente.

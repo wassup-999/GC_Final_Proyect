@@ -37,10 +37,10 @@ MonoBehaviour:
   categories: []
   uiBounds:
     serializedVersion: 2
-    x: 852
+    x: 851
     y: -1433
-    width: 474
-    height: 2255
+    width: 475
+    height: 2278
 --- !u!114 &114350483966674976
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -51,7 +51,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 7d4c867f6b72b714dbb5fd1780afe208, type: 3}
-  m_Name: VFX_Fireflies
+  m_Name: VFX_FallingLeaves
   m_EditorClassIdentifier: 
   m_UIIgnoredErrors: []
   m_Parent: {fileID: 0}
@@ -77,7 +77,7 @@ VisualEffectResource:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: VFX_Fireflies
+  m_Name: VFX_FallingLeaves
   m_Graph: {fileID: 114350483966674976}
   m_Infos:
     m_RendererSettings:
@@ -193,7 +193,7 @@ MonoBehaviour:
       m_Type:
         m_SerializableType: System.Single, mscorlib, Version=4.0.0.0, Culture=neutral,
           PublicKeyToken=b77a5c561934e089
-      m_SerializableObject: 7.5
+      m_SerializableObject: 3
     m_Space: -1
   m_Property:
     name: Rate
@@ -295,7 +295,7 @@ MonoBehaviour:
   - {fileID: 8926484042661614662}
   - {fileID: 8926484042661614681}
   dataType: 0
-  capacity: 110
+  capacity: 56
   stripCapacity: 1
   particlePerStripCount: 32
   needsComputeBounds: 0
@@ -355,7 +355,7 @@ MonoBehaviour:
       m_Type:
         m_SerializableType: System.Single, mscorlib, Version=4.0.0.0, Culture=neutral,
           PublicKeyToken=b77a5c561934e089
-      m_SerializableObject: 4
+      m_SerializableObject: 8
     m_Space: -1
   m_Property:
     name: A
@@ -389,7 +389,7 @@ MonoBehaviour:
       m_Type:
         m_SerializableType: System.Single, mscorlib, Version=4.0.0.0, Culture=neutral,
           PublicKeyToken=b77a5c561934e089
-      m_SerializableObject: 7
+      m_SerializableObject: 11
     m_Space: -1
   m_Property:
     name: B
@@ -501,14 +501,14 @@ MonoBehaviour:
       slotIndex: 0
   m_OutputFlowSlot:
   - link: []
-  blendMode: 0
+  blendMode: 1
   cullMode: 0
   zWriteMode: 0
   zTestMode: 0
   useAlphaClipping: 0
   generateMotionVector: 0
   excludeFromTUAndAA: 0
-  sortingPriority: 10
+  sortingPriority: 0
   m_SubOutputs:
   - {fileID: 8926484042661614687}
   - {fileID: 8926484042661614833}
@@ -565,7 +565,7 @@ MonoBehaviour:
       m_Type:
         m_SerializableType: UnityEngine.Texture2D, UnityEngine.CoreModule, Version=0.0.0.0,
           Culture=neutral, PublicKeyToken=null
-      m_SerializableObject: '{"obj":{"fileID":2800000,"guid":"130d4f7214b3d0f44a7b90e6e93e4ec0","type":3}}'
+      m_SerializableObject: '{"obj":{"fileID":2800000,"guid":"13047c683d77b834e9a6236b90bf63ea","type":3}}'
     m_Space: -1
   m_Property:
     name: mainTexture
@@ -700,7 +700,7 @@ MonoBehaviour:
       m_Type:
         m_SerializableType: UnityEngine.Gradient, UnityEngine.CoreModule, Version=0.0.0.0,
           Culture=neutral, PublicKeyToken=null
-      m_SerializableObject: '{"colorKeys":[{"color":{"r":1,"g":0.96,"b":0.55,"a":1},"time":0},{"color":{"r":1,"g":0.86,"b":0.3,"a":1},"time":1}],"alphaKeys":[{"alpha":0,"time":0},{"alpha":0.9,"time":0.12},{"alpha":0.25,"time":0.35},{"alpha":1,"time":0.6},{"alpha":0,"time":1}],"gradientMode":0}'
+      m_SerializableObject: '{"colorKeys":[{"color":{"r":0.4,"g":0.6,"b":0.22,"a":1},"time":0},{"color":{"r":0.3,"g":0.48,"b":0.16,"a":1},"time":0.5},{"color":{"r":0.16,"g":0.3,"b":0.08,"a":1},"time":1}],"alphaKeys":[{"alpha":0,"time":0},{"alpha":1,"time":0.05},{"alpha":1,"time":0.9},{"alpha":0,"time":1}],"gradientMode":0}'
     m_Space: -1
   m_Property:
     name: Color
@@ -761,7 +761,7 @@ MonoBehaviour:
   - {fileID: 8926484042661614775}
   - {fileID: 8926484042661614779}
   m_UIPosition: {x: 0, y: 0}
-  m_UICollapsed: 0
+  m_UICollapsed: 1
   m_UISuperCollapsed: 0
   m_MasterSlot: {fileID: 8926484042661614774}
   m_MasterData:
@@ -1239,7 +1239,7 @@ MonoBehaviour:
       m_Type:
         m_SerializableType: UnityEditor.VFX.DirectionType, Unity.VisualEffectGraph.Editor,
           Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
-      m_SerializableObject: '{"direction":{"x":0,"y":1,"z":0}}'
+      m_SerializableObject: '{"direction":{"x":0.35,"y":-1,"z":0.15}}'
     m_Space: 0
   m_Property:
     name: Direction
@@ -1408,7 +1408,7 @@ MonoBehaviour:
       m_Type:
         m_SerializableType: System.Single, mscorlib, Version=4.0.0.0, Culture=neutral,
           PublicKeyToken=b77a5c561934e089
-      m_SerializableObject: 0.5
+      m_SerializableObject: 0.75
     m_Space: -1
   m_Property:
     name: DirectionBlend
@@ -1476,7 +1476,7 @@ MonoBehaviour:
       m_Type:
         m_SerializableType: System.Single, mscorlib, Version=4.0.0.0, Culture=neutral,
           PublicKeyToken=b77a5c561934e089
-      m_SerializableObject: 0.05
+      m_SerializableObject: 0.35
     m_Space: -1
   m_Property:
     name: MinSpeed
@@ -1510,7 +1510,7 @@ MonoBehaviour:
       m_Type:
         m_SerializableType: System.Single, mscorlib, Version=4.0.0.0, Culture=neutral,
           PublicKeyToken=b77a5c561934e089
-      m_SerializableObject: 0.18
+      m_SerializableObject: 0.7
     m_Space: -1
   m_Property:
     name: MaxSpeed
@@ -1568,7 +1568,7 @@ MonoBehaviour:
       m_Type:
         m_SerializableType: UnityEditor.VFX.Vector, Unity.VisualEffectGraph.Editor,
           Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
-      m_SerializableObject: '{"vector":{"x":0,"y":0,"z":0}}'
+      m_SerializableObject: '{"vector":{"x":0.12,"y":-0.35,"z":0.08}}'
     m_Space: 1
   m_Property:
     name: Force
@@ -1795,7 +1795,7 @@ MonoBehaviour:
       m_Type:
         m_SerializableType: System.Single, mscorlib, Version=4.0.0.0, Culture=neutral,
           PublicKeyToken=b77a5c561934e089
-      m_SerializableObject: 2.2
+      m_SerializableObject: 1.4
     m_Space: -1
   m_Property:
     name: dragCoefficient
@@ -1893,7 +1893,7 @@ MonoBehaviour:
       m_Type:
         m_SerializableType: UnityEngine.AnimationCurve, UnityEngine.CoreModule, Version=0.0.0.0,
           Culture=neutral, PublicKeyToken=null
-      m_SerializableObject: '{"frames":[{"time":0,"value":2.8,"inTangent":0,"outTangent":0,"tangentMode":0,"leftTangentMode":1,"rightTangentMode":1,"broken":true},{"time":0.4,"value":3.6,"inTangent":0,"outTangent":0,"tangentMode":0,"leftTangentMode":1,"rightTangentMode":1,"broken":true},{"time":1,"value":2.6,"inTangent":0,"outTangent":0,"tangentMode":0,"leftTangentMode":1,"rightTangentMode":1,"broken":true}],"preWrapMode":8,"postWrapMode":8,"version":1}'
+      m_SerializableObject: '{"frames":[{"time":0,"value":3.2,"inTangent":0,"outTangent":0,"tangentMode":0,"leftTangentMode":1,"rightTangentMode":1,"broken":true},{"time":0.3,"value":3.6,"inTangent":0,"outTangent":0,"tangentMode":0,"leftTangentMode":1,"rightTangentMode":1,"broken":true},{"time":1,"value":2.8,"inTangent":0,"outTangent":0,"tangentMode":0,"leftTangentMode":1,"rightTangentMode":1,"broken":true}],"preWrapMode":8,"postWrapMode":8,"version":1}'
     m_Space: -1
   m_Property:
     name: Size
