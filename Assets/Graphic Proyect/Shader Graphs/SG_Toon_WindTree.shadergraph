@@ -158,9 +158,6 @@
         },
         {
             "m_Id": "8084ae5f768c4bf1810b313e6cfc1005"
-        },
-        {
-            "m_Id": "ed339705b2394d7e899efc6d9a5f748c"
         }
     ],
     "m_GroupDatas": [],
@@ -553,9 +550,9 @@
             },
             "m_InputSlot": {
                 "m_Node": {
-                    "m_Id": "ed339705b2394d7e899efc6d9a5f748c"
+                    "m_Id": "8a988db42413ab4d25e87e95d9ed569b"
                 },
-                "m_SlotId": 0
+                "m_SlotId": 7
             }
         },
         {
@@ -570,20 +567,6 @@
                     "m_Id": "8a988db42413ab4d25e87e95d9ed569b"
                 },
                 "m_SlotId": 5
-            }
-        },
-        {
-            "m_OutputSlot": {
-                "m_Node": {
-                    "m_Id": "ed339705b2394d7e899efc6d9a5f748c"
-                },
-                "m_SlotId": 1
-            },
-            "m_InputSlot": {
-                "m_Node": {
-                    "m_Id": "8a988db42413ab4d25e87e95d9ed569b"
-                },
-                "m_SlotId": 7
             }
         },
         {
@@ -799,31 +782,6 @@
     "m_EnumValues": [
         0
     ]
-}
-
-{
-    "m_SGVersion": 0,
-    "m_Type": "UnityEditor.ShaderGraph.DynamicVectorMaterialSlot",
-    "m_ObjectId": "09317329d6534635b37a466242172549",
-    "m_Id": 1,
-    "m_DisplayName": "",
-    "m_SlotType": 1,
-    "m_Hidden": false,
-    "m_ShaderOutputName": "",
-    "m_StageCapability": 3,
-    "m_Value": {
-        "x": 0.0,
-        "y": 0.0,
-        "z": 0.0,
-        "w": 0.0
-    },
-    "m_DefaultValue": {
-        "x": 0.0,
-        "y": 0.0,
-        "z": 0.0,
-        "w": 0.0
-    },
-    "m_LiteralMode": true
 }
 
 {
@@ -1657,31 +1615,6 @@
     },
     "m_Space": 0,
     "m_PositionSource": 0
-}
-
-{
-    "m_SGVersion": 0,
-    "m_Type": "UnityEditor.ShaderGraph.DynamicVectorMaterialSlot",
-    "m_ObjectId": "4377f04407d74b338aab6750ace2448b",
-    "m_Id": 0,
-    "m_DisplayName": "",
-    "m_SlotType": 0,
-    "m_Hidden": false,
-    "m_ShaderOutputName": "",
-    "m_StageCapability": 3,
-    "m_Value": {
-        "x": 0.0,
-        "y": 0.0,
-        "z": 0.0,
-        "w": 0.0
-    },
-    "m_DefaultValue": {
-        "x": 0.0,
-        "y": 0.0,
-        "z": 0.0,
-        "w": 0.0
-    },
-    "m_LiteralMode": false
 }
 
 {
@@ -3322,9 +3255,9 @@
         "m_Expanded": true,
         "m_Position": {
             "serializedVersion": "2",
-            "x": -63.99996566772461,
-            "y": 850.0000610351563,
-            "width": 173.0000457763672,
+            "x": -38.99995803833008,
+            "y": 808.0000610351563,
+            "width": 172.99996948242188,
             "height": 34.0
         }
     },
@@ -3906,10 +3839,10 @@
         "m_Expanded": true,
         "m_Position": {
             "serializedVersion": "2",
-            "x": -398.0000305175781,
-            "y": 759.0000610351563,
-            "width": 208.00001525878907,
-            "height": 313.99993896484377
+            "x": -297.0,
+            "y": 739.0,
+            "width": 208.00003051757813,
+            "height": 314.0001220703125
         }
     },
     "m_Slots": [
@@ -4099,42 +4032,6 @@
     "m_SupportsLODCrossFade": false,
     "m_CustomEditorGUI": "",
     "m_SupportVFX": false
-}
-
-{
-    "m_SGVersion": 0,
-    "m_Type": "UnityEditor.ShaderGraph.RedirectNodeData",
-    "m_ObjectId": "ed339705b2394d7e899efc6d9a5f748c",
-    "m_Group": {
-        "m_Id": ""
-    },
-    "m_Name": "Redirect Node",
-    "m_DrawState": {
-        "m_Expanded": true,
-        "m_Position": {
-            "serializedVersion": "2",
-            "x": -114.0000228881836,
-            "y": 803.0,
-            "width": 56.00003433227539,
-            "height": 24.00006103515625
-        }
-    },
-    "m_Slots": [
-        {
-            "m_Id": "4377f04407d74b338aab6750ace2448b"
-        },
-        {
-            "m_Id": "09317329d6534635b37a466242172549"
-        }
-    ],
-    "synonyms": [],
-    "m_Precision": 0,
-    "m_PreviewExpanded": true,
-    "m_DismissedVersion": 0,
-    "m_PreviewMode": 0,
-    "m_CustomColors": {
-        "m_SerializableColors": []
-    }
 }
 
 {
