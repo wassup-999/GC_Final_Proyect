@@ -212,3 +212,66 @@ Notas:
   el brillo de las ventanas y las farolas existentes.
 - `Menu.unity` no tiene estos volúmenes; si se quiere el mismo aspecto en el
   menú hay que añadirlos allí.
+
+## Efectos ambientales (VFX Graph, paquete 1)
+
+Tres efectos de ambiente hechos con **Visual Effect Graph 17.3** (no Shuriken),
+integrados en `Medieval_Village` bajo el objeto raíz `VFX Aldea`:
+
+| Grupo | Efecto | Emisores | Partículas vivas aprox. |
+|---|---|---|---|
+| `Humo` | Humo de chimenea | 12 (uno por `ChimneyCap`) | ~150 por emisor |
+| `Hojas` | Hojas de otoño cayendo | 12 (copas cercanas, radio 45 m) | ~40 por emisor |
+| `Luciernagas` | Luciérnagas en zonas abiertas | 5 zonas | ~50 por zona |
+
+Assets:
+
+```
+Assets/Village/VFX/
+├─ VFX_ChimneySmoke.vfx
+├─ VFX_FallingLeaves.vfx
+├─ VFX_Fireflies.vfx
+└─ Textures/
+   ├─ T_VFX_Smoke.png     (gaussiana suave, alfa)
+   ├─ T_VFX_Leaf.png      (hoja toon, alfa)
+   └─ T_VFX_Firefly.png   (punto de luz con halo, alfa)
+```
+
+### Cómo está montado
+
+- El humo se coloca en `ChimneyCap + 0.18 m` para que salga de la boca de la
+  chimenea. Usa blend **Alpha**, textura suave, tamaño creciente y viento leve.
+  Las partículas se solapan lo suficiente para leerse como una columna continua
+  y no como bolas sueltas.
+- Las hojas se emiten sobre las copas de los 12 árboles más cercanos a la plaza
+  (radio 45 m). Caen con balanceo, mezcla **Alpha** y color otoñal (ámbar a
+  marrón rojizo). La malla es un quad con la textura de hoja.
+- Las luciérnagas viven en 5 zonas despejadas (plaza, lago, iglesia y campo),
+  con blend **Additive** y `sortingPriority` alto para que se dibujen por encima
+  de las ventanas. Su parpadeo viene de una curva de alfa en el gradiente.
+- `VillageVfxController` (en `VFX Aldea`) enciende y apaga el grupo
+  `Luciernagas` según `DayNightCycle.NightFactor >= 0.18`. En el editor el grupo
+  se guarda apagado para que la escena se vea limpia; el humo y las hojas están
+  siempre activos.
+- Todos los materiales son **unlit**: no reciben luz ni sombras, así que el
+  efecto se ve igual de día y de noche y no altera el look toon.
+
+### Ajustes rápidos
+
+| Qué | Dónde |
+|---|---|
+| Densidad / tamaño del humo | `VFX_ChimneySmoke.vfx` → Spawn Rate, Lifetime, Size |
+| Cantidad y color de hojas | `VFX_FallingLeaves.vfx` → Rate, Color, Size |
+| Brillo y tamaño de luciérnagas | `VFX_Fireflies.vfx` → Color, Size, Rate |
+| Umbral de aparición | `nightThreshold` en `VillageVfxController` |
+| Zonas de luciérnagas | hijos de `VFX Aldea/Luciernagas` |
+
+Notas:
+
+- El grafo usa las unidades internas del template; los tamaños se ajustaron de
+  forma empírica hasta que el humo y las hojas se leyeron a escala de la aldea.
+  Si se duplica un emisor, hay que revisar el tamaño en la vista de escena.
+- No hay partículas con colisión ni volumétricas reales: son quads con alfa,
+  pensados para el estilo cartoon y para no meter coste de GPU innecesario.
+- Las luciérnagas son LDR (el gradiente de Unity limita los canales a 1), pero
+  el blend aditivo las hace destacar sobre el fondo nocturno.
