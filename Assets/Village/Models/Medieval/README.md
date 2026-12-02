@@ -178,3 +178,37 @@ Notas:
 - `SG_Toon_Water`, `SG_ToonNightGlow` y los grafos de contorno no reciben sombras.
 - Los contornos `<Pieza>_Outline` también proyectan sombra. Si se ve una silueta
   demasiado gruesa, desactiva *Cast Shadows* en esos renderers.
+
+## Luces nocturnas de las ventanas (Bloom)
+
+De noche las ventanas no solo cambian de color: emiten un resplandor cálido que
+se derrama sobre el marco y la pared.
+
+- `Assets/Settings/VillageNightBloom.asset`: perfil de Volume con **Bloom**
+  (threshold 1.0, intensity 3.2, scatter 0.72, tinte cálido).
+- `Assets/Settings/VillagePostFX.asset`: perfil con **Tonemapping Neutral**,
+  siempre activo para que el HDR no recorte a blanco.
+- En la escena: objetos `Night Bloom Volume` y `Post FX Volume` (globales).
+- `NightBloomVolume.cs` anima el peso del Bloom con `DayNightCycle.NightFactor`:
+  0 de día (el sol no florece) y 1 de noche.
+- `Main Camera` tiene *Post Processing* activado y el URP Asset usa
+  *Color Grading: HDR*.
+- `NightGlowController` multiplica `_Glow_Intensity` por la constante `HdrBoost`
+  (2.5) para que las ventanas superen el umbral del Bloom y emitan de verdad en HDR.
+
+Ajustes:
+
+| Qué | Dónde |
+|---|---|
+| Fuerza del resplandor | `VillageNightBloom.asset` → Bloom Intensity / Scatter |
+| Umbral del resplandor | Bloom Threshold (por encima del brillo diurno) |
+| Brillo HDR de la ventana | constante `HdrBoost` en `NightGlowController.cs` |
+
+Notas:
+
+- El Bloom vive en un Volume aparte para poder apagarlo de día sin tocar el
+  tonemapping.
+- No hay luces falsas en el suelo: la única iluminación artificial nocturna son
+  el brillo de las ventanas y las farolas existentes.
+- `Menu.unity` no tiene estos volúmenes; si se quiere el mismo aspecto en el
+  menú hay que añadirlos allí.

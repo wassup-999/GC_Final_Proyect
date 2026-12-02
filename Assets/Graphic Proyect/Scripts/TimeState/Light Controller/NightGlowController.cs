@@ -16,6 +16,8 @@ public class NightGlowController : MonoBehaviour
     [Tooltip("Color del brillo a lo largo de la noche (0 = anochecer, 1 = madrugada).")]
     [SerializeField] private Gradient glowColor;
     [SerializeField] private float maxIntensity = 4f;
+    // Multiplicador HDR para que el Bloom recoja el brillo de la ventana de noche.
+    private const float HdrBoost = 2.5f;
     [Tooltip("Cómo crece el brillo con NightFactor.")]
     [SerializeField] private AnimationCurve intensityByNight = AnimationCurve.EaseInOut(0, 0, 1, 1);
     [Tooltip("Velocidad de encendido/apagado.")]
@@ -55,6 +57,14 @@ public class NightGlowController : MonoBehaviour
 
     private void Update()
     {
+        // Si el dominio se recarga en Play Mode, Awake no se vuelve a llamar.
+        if (block == null)
+        {
+            block = new MaterialPropertyBlock();
+            colorId = Shader.PropertyToID(colorProperty);
+            intensityId = Shader.PropertyToID(intensityProperty);
+        }
+
         float night = DayNightCycle.NightFactor;
 
         // Suaviza el encendido/apagado
@@ -75,7 +85,7 @@ public class NightGlowController : MonoBehaviour
             if (r == null) continue;
             r.GetPropertyBlock(block, materialIndex);
             block.SetColor(colorId, color);
-            block.SetFloat(intensityId, intensity);
+            block.SetFloat(intensityId, intensity * HdrBoost);
             r.SetPropertyBlock(block, materialIndex);
         }
     }
